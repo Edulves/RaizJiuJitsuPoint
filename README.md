@@ -27,6 +27,29 @@ Para gerar a versão de produção:
 npm run build
 ```
 
+## Deploy com Docker
+
+O container compila o projeto e serve os arquivos com um Nginx interno, exposto só em `127.0.0.1`. O domínio e o HTTPS ficam com o Nginx da VPS.
+
+```bash
+cp .env.example .env        # ajuste FRONTEND_PORT se a 8080 estiver ocupada
+docker compose up -d --build
+```
+
+No Nginx da VPS, aponte o site para o container:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+```
+
+Para atualizar depois de um `git pull`, rode `docker compose up -d --build` de novo.
+
 ## Estrutura
 
 ```

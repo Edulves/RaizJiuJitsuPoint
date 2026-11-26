@@ -1,0 +1,9 @@
+services:
+  frontend:
+    build: ./frontend
+    image: raiz-jiujitsu-point-frontend
+    container_name: raiz-jiujitsu-point-frontend
+    restart: unless-stopped
+    # Escuta só em 127.0.0.1: o acesso externo passa pelo Nginx da VPS.
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:80"
